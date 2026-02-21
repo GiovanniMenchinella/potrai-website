@@ -97,10 +97,10 @@ function Hero() {
             </div>
 
             <div className="relative z-10 w-full max-w-7xl mx-auto px-6 pb-24 md:pb-32 flex flex-col items-start w-[100%] lg:w-2/3">
-                <div className="hero-line-1 text-background text-3xl md:text-5xl lg:text-6xl font-sans font-bold tracking-tighter leading-[1.1] mb-2">
+                <div className="hero-line-1 text-background text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-sans font-bold tracking-tighter leading-[1.1] mb-2 mt-10 md:mt-0">
                     Intelligenza artificiale oltre
                 </div>
-                <div className="hero-line-2 text-accent text-6xl md:text-8xl lg:text-[9rem] font-drama leading-[0.9] -ml-2 mb-10">
+                <div className="hero-line-2 text-accent text-5xl sm:text-7xl md:text-8xl lg:text-[9rem] font-drama leading-[0.9] -ml-1 md:-ml-2 mb-8 md:mb-10">
                     l'immaginazione.
                 </div>
 
@@ -158,21 +158,21 @@ function ShufflerCard() {
                         className="absolute top-0 w-full bg-background rounded-[2rem] p-6 border border-dark/5 shadow-xl transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
                         style={{
                             transform: `translateY(${transformY}px) scale(${scale})`,
-            opacity,
-            zIndex: 10 - i 
-            }}
-          >
-            <div className="flex items-center gap-3 mb-4 text-accent">
-                <Zap size={20} />
-                <span className="font-mono text-xs uppercase tracking-widest font-bold">Processo System</span>
-            </div>
-            <h3 className="text-xl font-bold font-sans text-dark">{card.title}</h3>
-            <p className="font-mono text-sm text-dark/70 mt-2">{card.desc}</p>
-        </div>
+                            opacity,
+                            zIndex: 10 - i
+                        }}
+                    >
+                        <div className="flex items-center gap-3 mb-4 text-accent">
+                            <Zap size={20} />
+                            <span className="font-mono text-xs uppercase tracking-widest font-bold">Processo System</span>
+                        </div>
+                        <h3 className="text-xl font-bold font-sans text-dark">{card.title}</h3>
+                        <p className="font-mono text-sm text-dark/70 mt-2">{card.desc}</p>
+                    </div>
+                );
+            })}
+        </div >
     );
-})}
-    </div >
-  );
 }
 
 function TypewriterCard() {
@@ -290,7 +290,7 @@ function Features() {
     return (
         <section id="features" ref={sectionRef} className="py-32 px-6 max-w-7xl mx-auto">
             <div className="mb-20">
-                <h2 className="text-4xl md:text-5xl font-sans font-bold text-dark max-w-2xl leading-tight">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-sans font-bold text-dark max-w-2xl leading-tight">
                     Strumenti di precisione per <span className="text-accent font-drama">l'automazione pura.</span>
                 </h2>
             </div>
@@ -364,12 +364,12 @@ function Philosophy() {
             </div>
 
             <div className="relative z-10 max-w-5xl mx-auto px-6 flex flex-col items-start">
-                <p className="phil-text-1 text-xl md:text-3xl font-sans text-background/60 mb-6 font-medium">
+                <p className="phil-text-1 text-lg sm:text-xl md:text-3xl font-sans text-background/60 mb-6 font-medium">
                     La maggior parte delle agenzie si concentra su: <br className="hidden md:block" /> automazioni rigide.
                 </p>
-                <h2 className="phil-text-2 text-5xl md:text-7xl lg:text-8xl font-sans font-bold leading-[1.1] text-background">
+                <h2 className="phil-text-2 text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-sans font-bold leading-[1.1] text-background">
                     Noi ci concentriamo su <br />
-                    <span className="text-accent font-drama block mt-4 text-6xl md:text-8xl lg:text-[9rem]">agenti autonomi fluidi.</span>
+                    <span className="text-accent font-drama block mt-2 md:mt-4 text-[3rem] sm:text-6xl md:text-8xl lg:text-[9rem] leading-[0.9]">agenti autonomi fluidi.</span>
                 </h2>
             </div>
         </section>
@@ -477,14 +477,15 @@ function Protocol() {
 
     return (
         <section id="protocol" ref={sectionRef} className="protocol-container relative w-full pt-32 pb-40 bg-background">
-            <style dangerouslySetInnerHTML={{ __html: `
+            <style dangerouslySetInnerHTML={{
+                __html: `
             @keyframes spin-slow {100 % { transform: rotate(360deg); }}
             .animate-spin-slow {animation: spin-slow 20s linear infinite; }
             @keyframes scan {0 % { top: -10 %; } 100% {top: 110%; } }
             @keyframes draw-line {100 % { stroke- dashoffset: 0; } }
       `}} />
-            <div className="max-w-7xl mx-auto px-6 mb-20 text-center">
-                <h2 className="text-4xl md:text-6xl font-sans font-bold text-dark">
+            <div className="max-w-7xl mx-auto px-6 mb-12 md:mb-20 text-center">
+                <h2 className="text-3xl sm:text-4xl md:text-6xl font-sans font-bold text-dark">
                     Archivio <span className="font-drama text-accent border-b border-accent pb-1">Operativo</span>
                 </h2>
             </div>
@@ -492,15 +493,15 @@ function Protocol() {
             <div className="w-full relative">
                 {steps.map((step, index) => (
                     <div key={index} className="protocol-card w-full h-[100vh] flex items-center justify-center">
-                        <div className="w-[90%] max-w-6xl bg-dark text-background rounded-[3rem] p-10 md:p-16 h-[70vh] flex flex-col md:flex-row gap-10 shadow-[0_40px_100px_-20px_rgba(0,0,0,0.5)] border border-white/5 relative overflow-hidden">
+                        <div className="w-[90%] max-w-6xl bg-dark text-background rounded-[2rem] md:rounded-[3rem] p-6 sm:p-8 md:p-16 h-auto md:h-[70vh] min-h-[60vh] flex flex-col md:flex-row gap-6 md:gap-10 shadow-[0_40px_100px_-20px_rgba(0,0,0,0.5)] border border-white/5 relative overflow-hidden">
 
                             <div className="w-full md:w-1/2 flex flex-col justify-center z-10">
-                                <div className="font-mono text-accent text-lg mb-6 tracking-widest bg-accent/10 w-fit px-4 py-1 rounded-full border border-accent/20">[STEP {step.id}]</div>
-                                <h3 className="text-4xl md:text-5xl lg:text-6xl font-sans font-bold mb-6">{step.title}</h3>
-                                <p className="text-xl md:text-2xl text-background/60 font-mono leading-relaxed">{step.desc}</p>
+                                <div className="font-mono text-accent text-sm md:text-lg mb-4 md:mb-6 tracking-widest bg-accent/10 w-fit px-3 py-1 md:px-4 md:py-1 rounded-full border border-accent/20">[STEP {step.id}]</div>
+                                <h3 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-sans font-bold mb-4 md:mb-6">{step.title}</h3>
+                                <p className="text-lg sm:text-xl md:text-2xl text-background/60 font-mono leading-relaxed">{step.desc}</p>
                             </div>
 
-                            <div className="w-full md:w-1/2 h-full flex items-center justify-center relative bg-primary/40 rounded-[2rem] z-10 border border-background/10 overflow-hidden">
+                            <div className="w-full md:w-1/2 h-48 md:h-full mt-auto mb-auto flex items-center justify-center relative bg-primary/40 rounded-xl md:rounded-[2rem] z-10 border border-background/10 overflow-hidden">
                                 {renderAnimation(step.animName)}
                             </div>
 
@@ -518,10 +519,10 @@ function Protocol() {
 function GetStarted() {
     return (
         <section className="py-40 px-6 max-w-4xl mx-auto text-center">
-            <h2 className="text-5xl md:text-7xl font-sans font-bold text-dark mb-6">
+            <h2 className="text-4xl sm:text-5xl md:text-7xl font-sans font-bold text-dark mb-6">
                 Pronto per <span className="text-accent font-drama">l'impatto?</span>
             </h2>
-            <p className="text-xl font-mono text-dark/70 mb-12 max-w-2xl mx-auto">
+            <p className="text-lg md:text-xl font-mono text-dark/70 mb-12 max-w-2xl mx-auto px-4">
                 Accedi allo Skool premium di Potrai. Costruisci con noi agenti AI di livello aziendale e trasforma il futuro dell'esecuzione operativa.
             </p>
             <a
@@ -565,9 +566,9 @@ function Footer() {
                     </div>
                 </div>
 
-                <div className="flex flex-col md:flex-row justify-between items-center text-sm font-mono text-background/40 gap-4">
-                    <p>&copy; {new Date().getFullYear()} Potrai AI. All rights restricted.</p>
-                    <div className="flex gap-6">
+                <div className="flex flex-col md:flex-row justify-between items-center text-xs md:text-sm font-mono text-background/40 gap-6">
+                    <p className="text-center md:text-left">&copy; {new Date().getFullYear()} Potrai AI. All rights restricted.</p>
+                    <div className="flex flex-wrap justify-center gap-6">
                         <a href="#" className="hover:text-accent transition-colors">Privacy Policy</a>
                         <a href="#" className="hover:text-accent transition-colors">Termini di Servizio</a>
                     </div>
